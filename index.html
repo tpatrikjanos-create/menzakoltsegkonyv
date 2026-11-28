@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2e7d32">
+<title>Költségkönyv</title>
+<style>
+:root{--g:#2e7d32;--g2:#43a047;--gd:#1b5e20;--gl:#e8f5e9;--bd:#dfe7df;--t:#1b2a1b;--m:#6b7c6b;--r:#d32f2f;--o:#ef6c00}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--t);background:linear-gradient(160deg,#f1f8f1,#e0efe1 60%,#f7fbf7) fixed;min-height:100vh}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+@keyframes sheet{from{transform:translateY(100%)}}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,20px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 110px}
+.card{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 2px 14px rgba(27,94,32,.08);animation:up .5s both}
+.wrap>.card:nth-child(2){animation-delay:.07s}.wrap>.card:nth-child(3){animation-delay:.14s}.wrap>.card:nth-child(4){animation-delay:.2s}.wrap>.card:nth-child(n+5){animation-delay:.26s}
+input,select,textarea{font:inherit;width:100%;padding:12px 14px;border:1.5px solid var(--bd);border-radius:12px;background:#fafcfa;margin:4px 0 12px;transition:.2s;color:var(--t)}
+input:focus,textarea:focus{outline:0;border-color:var(--g2);box-shadow:0 0 0 4px rgba(67,160,67,.15);background:#fff}
+label{font-size:12px;font-weight:600;color:var(--m);text-transform:uppercase;letter-spacing:.04em}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 20px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--g2),var(--g));box-shadow:0 4px 12px rgba(46,125,50,.3);transition:transform .15s,box-shadow .2s,background .2s}
+button:hover{transform:translateY(-1px)}button:active{transform:scale(.96)}
+button.sec{background:#fff;color:var(--g);box-shadow:inset 0 0 0 1.5px var(--g)}
+button.del{background:linear-gradient(135deg,#ef5350,var(--r));box-shadow:0 4px 12px rgba(211,47,47,.3)}
+button.big{width:100%;padding:14px}.row2{display:flex;gap:10px;margin-top:10px}.row2 button{flex:1}
+.lg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.lc{width:100%;max-width:380px;text-align:center;animation:pop .6s both}
+.lc img{width:190px;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 10px 16px rgba(27,94,32,.25))}
+.lc h1{margin:6px 0 18px;color:var(--gd);letter-spacing:.02em}.lc .card{animation-delay:.2s}.lc input{text-align:center}
+.err{color:var(--r);min-height:20px;font-size:14px;margin-bottom:6px}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;padding:8px 14px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);box-shadow:0 2px 12px rgba(27,94,32,.1)}
+header img{height:44px}header h1{font-size:20px;margin:0;flex:1;color:var(--gd)}
+.av{width:34px;height:34px;border-radius:50%;background:var(--gl);color:var(--g);display:grid;place-items:center;font-weight:700;text-transform:uppercase}
+.ib{background:none;box-shadow:none;color:var(--m);padding:8px 10px;font-size:18px}.ib:hover{background:var(--gl);transform:none}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:space-around;padding:6px 10px 20px;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);box-shadow:0 -2px 14px rgba(27,94,32,.1)}
+nav button{flex:1;max-width:170px;background:none;box-shadow:none;color:var(--m);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:8px;border-radius:14px}
+nav button span{font-size:22px;transition:.25s}nav button.on{color:var(--g);background:var(--gl)}nav button.on span{transform:translateY(-3px) scale(1.15)}
+#ver{position:fixed;right:8px;bottom:3px;font-size:10px;color:var(--m);opacity:.75;z-index:70;pointer-events:none}
+.seg{display:flex;background:var(--gl);border-radius:14px;padding:4px;margin:6px 0 12px}
+.seg b{flex:1;text-align:center;padding:10px;border-radius:11px;cursor:pointer;font-size:14px;color:var(--m);transition:.25s}
+.seg b.on{background:#fff;color:var(--g);box-shadow:0 2px 8px rgba(27,94,32,.18)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chips b{padding:8px 12px;border-radius:20px;background:var(--gl);color:var(--gd);font-size:14px;font-weight:500;cursor:pointer;transition:.2s}
+.chips b.on{background:var(--g);color:#fff;transform:scale(1.05);box-shadow:0 3px 8px rgba(46,125,50,.3)}
+.dn{display:flex;align-items:center;gap:8px}.dn input{margin:0;text-align:center;font-weight:600}.dn button{padding:10px 14px;flex:none}
+.rw{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.it{display:flex;align-items:center;gap:12px;padding:12px 6px;border-radius:14px;cursor:pointer;transition:.2s;animation:up .4s both;animation-delay:calc(var(--i)*40ms)}
+.it:hover{background:var(--gl)}.it+.it{border-top:1px solid #eef3ee}
+.ic{width:42px;height:42px;border-radius:14px;background:var(--gl);display:grid;place-items:center;font-size:20px;flex:none}
+.it .m{flex:1;min-width:0}.it .m b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+small{color:var(--m);font-size:12.5px;display:block}.amt{font-weight:700;white-space:nowrap}
+.it.x{opacity:.55}.it.x .m b,.it.x .amt{text-decoration:line-through}
+.tag{font-size:11px;padding:2px 8px;border-radius:8px;background:var(--gl);color:var(--g);font-weight:600}.tag.n{background:#fff3e0;color:var(--o)}
+.tot{font-size:26px;font-weight:800;color:var(--g)}
+.empty{text-align:center;padding:24px 0;color:var(--m)}.empty div{font-size:42px}
+.donut{width:150px;height:150px;border-radius:50%;flex:none;position:relative;animation:pop .8s both}
+.donut:after{content:"";position:absolute;inset:28px;background:#fff;border-radius:50%}
+.dl{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:8px}.dl>div{flex:1;min-width:150px}
+.lgd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.bar{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}
+.bar em{flex:1;height:10px;background:var(--gl);border-radius:6px;overflow:hidden}
+.bar em i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--g2),var(--g));transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.bar span:first-child{width:104px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar span:last-child{width:88px;text-align:right;font-weight:600}
+h3.t{margin:0 0 10px;color:var(--gd)}
+.hist{font-size:13px;border-left:3px solid var(--g2);padding:2px 0 2px 10px;margin:8px 0;animation:up .4s both}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(15,40,15,.45);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s;backdrop-filter:blur(3px)}
+.sh{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 20px 30px;max-height:85vh;overflow:auto;animation:sheet .3s cubic-bezier(.2,.8,.2,1)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--gd);color:#fff;padding:10px 22px;border-radius:24px;z-index:60;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:toast 2.3s forwards}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.kp>div{background:var(--gl);border-radius:14px;padding:10px 6px;text-align:center}.kp b{display:block;font-size:15px;font-weight:800;color:var(--g)}.kp b.neg{color:var(--r)}.kp small.pc{font-weight:700;color:var(--g)}.kp small.pc.neg{color:var(--r)}.hi{font-size:13px;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pr{display:none}
+@media print{body>*:not(#pr){display:none!important}#pr{display:block;font:11px/1.35 Arial,sans-serif;color:#000}body{background:#fff}@page{margin:12mm}
+#pr *{-webkit-print-color-adjust:exact;print-color-adjust:exact}#pr .ph{display:flex;align-items:center;gap:14px;border-bottom:3px solid #2e7d32;padding-bottom:8px;margin-bottom:10px}
+#pr .ph img{width:64px}#pr h1{margin:0;color:#1b5e20;font-size:20px}#pr h2{font-size:14px;color:#1b5e20;margin:16px 0 4px}
+#pr table{width:100%;border-collapse:collapse}#pr th{background:#2e7d32;color:#fff;text-align:left;padding:4px 6px}#pr td{padding:4px 6px;border-bottom:1px solid #ddd}
+#pr tr{page-break-inside:avoid}#pr .r{text-align:right;white-space:nowrap}#pr tfoot td{font-weight:700;border-top:2px solid #2e7d32}}
+</style></head><body>
+<div id="app"></div><div id="ver"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const VER="1.4.1",TITLE="Költségkönyv",LOGO="logo.png";
+const CFG={apiKey:"AIzaSyAJNl0c79PQunDY3GOxTI8hR0C7CB5aTAQ",authDomain:"a-menza-koltsegkonyv.firebaseapp.com",databaseURL:"https://a-menza-koltsegkonyv-default-rtdb.europe-west1.firebasedatabase.app",projectId:"a-menza-koltsegkonyv",appId:"1:259102161888:web:eeb4aafd95d28da263c985"};
+const CATS=["Áru beszerzés","Üzemanyag","Javítás / karbantartás","Bér","Rezsi","Biztosítás","Adó / járulék","Egyéb"];
+const IC={"Áru beszerzés":"🥕","Üzemanyag":"⛽","Javítás / karbantartás":"🔧","Bér":"👥","Rezsi":"💡","Biztosítás":"🛡️","Adó / járulék":"🏛️","Egyéb":"📦","Bevétel":"💰"};
+const COL=["#2e7d32","#66bb6a","#1b5e20","#9ccc65","#00897b","#f9a825","#ef6c00","#8d6e63"];
+const LBL={date:'Dátum',amount:'Összeg',name:'Megnevezés',invoiceNo:'Számlaszám',company:'Cégnév',category:'Kategória',hasInvoice:'Számlás'};
+firebase.initializeApp(CFG);const auth=firebase.auth(),db=firebase.database();
+const $=id=>document.getElementById(id);$('ver').textContent='v'+VER;document.title=TITLE;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ft=n=>Math.round(n).toLocaleString('hu-HU')+' Ft';
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>iso(new Date());
+const dt=t=>new Date(t).toLocaleString('hu-HU');
+let user=null,needPw=null,pwOpen=false,data={},day=today(),view='rog',editId=null,F={inv:true,cat:CATS[0],type:"k"},sf=today().slice(0,8)+'01',st=today();
+const me=()=>user.email.split('@')[0];
+// Megjelenített nevek: ékezetes név itt adható meg (felhasználónév -> név). Ami nincs itt, azt a program a felhasználónévből alakítja (toth.patrik -> Toth Patrik)
+const NEVEK={"toth.patrik":"Tóth Patrik","kerepesi.balazs":"Kerepesi Balázs","kerepesi.joco":"Kerepesi Jocó"};
+const nm=u=>NEVEK[u]||String(u||'').split('.').map(p=>p.split('-').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join('-')).join(' ');
+const pct=(i,e)=>i>0?((i-e)/i*100).toLocaleString('hu-HU',{maximumFractionDigits:1})+'%':'–';
+const logo=()=>`<img src="${LOGO}" alt="" style="border-radius:14px" onerror="this.style.display='none'">`;
+
+auth.onAuthStateChanged(u=>{user=u;needPw=null;pwOpen=false;
+  if(u){db.ref('expenses').on('value',s=>{data=s.val()||{};refresh()});
+    db.ref('users/'+u.uid+'/pwSet').once('value').then(s=>{needPw=!s.val();render()}).catch(()=>{needPw=false;render()})}
+  else{db.ref('expenses').off();data={}}
+  render()});
+
+function login(){$('err').textContent='';
+  auth.signInWithEmailAndPassword($('u').value.trim().toLowerCase()+'@kiadas.local',$('p').value)
+   .catch(()=>{$('err').textContent='Hibás felhasználónév vagy jelszó'})}
+function chpw(){
+  const o=$('o').value,a=$('n1').value,b=$('n2').value,E=m=>{$('err').textContent=m};
+  if(a.length<6)return E('Az új jelszó legalább 6 karakter legyen');
+  if(a!=b)return E('A két új jelszó nem egyezik');
+  if(a==o)return E('Az új jelszó térjen el a réginél');
+  user.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(user.email,o))
+   .then(()=>user.updatePassword(a))
+   .then(()=>db.ref('users/'+user.uid).set({pwSet:true,at:Date.now()}))
+   .then(()=>{needPw=false;pwOpen=false;toast('Jelszó módosítva ✓');render()})
+   .catch(e=>E(/credential|password/.test(e.code)?'Hibás jelenlegi jelszó':'Hiba: '+e.code))}
+
+function render(){
+  if(!user){$('app').innerHTML=`<div class="lg"><div class="lc">${logo()}<h1>${TITLE}</h1><div class="card">
+   <input id="u" placeholder="Felhasználónév" autocapitalize="none" autocomplete="username"><input id="p" type="password" placeholder="Jelszó" autocomplete="current-password" onkeydown="if(event.key=='Enter')login()">
+   <div class="err" id="err"></div><button class="big" onclick="login()">Belépés</button></div></div></div>`;return}
+  if(needPw===null){$('app').innerHTML='';return}
+  if(needPw||pwOpen){$('app').innerHTML=`<div class="lg"><div class="lc">${logo()}<h1>${needPw?'Első belépés':'Jelszó módosítása'}</h1><div class="card">
+   ${needPw?'<small style="margin-bottom:10px">Kérjük, válassz saját jelszót.</small>':''}
+   <input id="o" type="password" placeholder="Jelenlegi jelszó"><input id="n1" type="password" placeholder="Új jelszó (min. 6 karakter)"><input id="n2" type="password" placeholder="Új jelszó újra">
+   <div class="err" id="err"></div><button class="big" onclick="chpw()">Mentés</button>
+   <div class="row2">${needPw?'<button class="sec" onclick="auth.signOut()">Kilépés</button>':'<button class="sec" onclick="pwOpen=false;render()">Mégse</button>'}</div></div></div></div>`;return}
+  $('v')?show():shell()}
+function shell(){
+  $('app').innerHTML=`<header>${logo()}<div style="flex:1;min-width:0"><h1>${TITLE}</h1><div class="hi">Üdvözöllek, ${esc(nm(me()))}!</div></div><button class="ib" title="Kilépés" onclick="auth.signOut()">⏻</button></header>
+  <div class="wrap" id="v"></div>
+  <nav>${[['rog','📝','Rögzítés'],['stat','📊','Kimutatás'],['log','🕘','Napló']].map(([k,i,l])=>`<button data-v="${k}" class="${view==k?'on':''}" onclick="go('${k}')"><span>${i}</span>${l}</button>`).join('')}</nav>`;show()}
+function go(k){view=k;editId=null;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==k));show();scrollTo(0,0)}
+function show(){$('v').innerHTML=view=='rog'?vRog():view=='stat'?vStat():vLog();count()}
+function refresh(){if(!$('v'))return;if(view=='rog'&&$('lst')){$('lst').innerHTML=lst();count()}else if(view!='rog')show()}
+function count(){document.querySelectorAll('[data-n]').forEach(el=>{const to=+el.dataset.n,t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/700);el.textContent=ft(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+function modal(h){closeM();const d=document.createElement('div');d.className='ov';d.id='ov';d.onclick=e=>{if(e.target==d)closeM()};d.innerHTML=`<div class="sh">${h}</div>`;document.body.appendChild(d)}
+function closeM(){const o=$('ov');if(o)o.remove()}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2400)}
+
+// ---------- Rögzítés ----------
+const hist=e=>Object.values(e.history||{}).sort((a,b)=>b.at-a.at).map(h=>`<div class="hist"><b>${esc(nm(h.by))}</b> · ${dt(h.at)}<br>${esc(h.desc)}</div>`).join('');
+function setType(t){F.type=t;render()}
+const kp=(i,e)=>`<div class="kp"><div><small>Bevétel</small><b data-n="${i}">${ft(i)}</b></div><div><small>Kiadás</small><b data-n="${e}">${ft(e)}</b></div><div><small>Profit</small><b class="${i-e<0?'neg':''}" data-n="${i-e}">${ft(i-e)}</b><small class="pc ${i-e<0?'neg':''}">${pct(i,e)}</small></div></div>`;
+function mv(d){const t=new Date(day+'T12:00');t.setDate(t.getDate()+d);day=iso(t);editId=null;render()}
+function setInv(v){F.inv=v;document.querySelectorAll('.iv b').forEach((b,i)=>b.classList.toggle('on',(i==0)==v));$('inw').style.display=v?'':'none'}
+function setCat(el){F.cat=el.dataset.c;document.querySelectorAll('.chips b').forEach(b=>b.classList.toggle('on',b==el))}
+function vRog(){
+  const e=editId?data[editId]:null;if(e){F.inv=!!e.hasInvoice;F.cat=e.category;F.type=e.type=='b'?'b':'k'}const B=F.type=='b';
+  const v=k=>esc(e?e[k]:'');
+  return `<div class="card"><label>Nap</label><div class="dn"><button class="sec" onclick="mv(-1)">‹</button>
+  <input type="date" id="day" value="${day}" onchange="day=this.value||today();editId=null;render()"><button class="sec" onclick="mv(1)">›</button>
+  ${day!=today()?'<button onclick="day=today();editId=null;render()">Ma</button>':''}</div></div>
+  <div class="card"><h3 class="t">${e?'✏️ Tétel módosítása':B?'➕ Új bevétel':'➕ Új kiadás'}</h3>
+  ${e?'':`<div class="seg"><b class="${B?'':'on'}" onclick="setType('k')">📤 Kiadás</b><b class="${B?'on':''}" onclick="setType('b')">📥 Bevétel</b></div>`}
+  ${B?'':`<div class="seg iv"><b class="${F.inv?'on':''}" onclick="setInv(true)">🧾 Számlás</b><b class="${F.inv?'':'on'}" onclick="setInv(false)">💵 Számla nélkül</b></div>`}
+  <label>${B?'Napi bevétel (Ft)':'Összeg (Ft)'}</label><input id="am" type="number" inputmode="decimal" placeholder="0" value="${v('amount')}" style="font-size:28px;font-weight:800;text-align:center">
+  <label>${B?'Megjegyzés (nem kötelező)':'Megnevezés'}</label><input id="nm" placeholder="${B?'Pl. készpénz, kártya':'Mire költöttük?'}" value="${v('name')}">
+  ${B?'':`<div class="rw"><div id="inw" style="${F.inv?'':'display:none'}"><label>Számlaszám</label><input id="in" value="${v('invoiceNo')}"></div>
+  <div><label>Cégnév</label><input id="co" value="${v('company')}"></div></div>
+  <label>Kategória</label><div class="chips">${CATS.map(c=>`<b class="${F.cat==c?'on':''}" data-c="${c}" onclick="setCat(this)">${IC[c]} ${c}</b>`).join('')}</div>`}
+  <div class="err" id="err"></div><button class="big" onclick="save()">${e?'Mentés':'Rögzítés'}</button>
+  ${e?`<div class="row2"><button class="sec" onclick="editId=null;render()">Mégse</button><button class="del" onclick="askDel()">🗑 Törlés</button></div><h3 class="t" style="margin-top:18px">Előzmények</h3>${hist(e)}`:''}</div>
+  <div class="card" id="lst">${lst()}</div>`}
+function lst(){
+  const L=Object.entries(data).filter(([,x])=>x.date==day).sort((a,b)=>b[1].createdAt-a[1].createdAt);
+  const live=L.filter(([,x])=>!x.deleted),inc=live.filter(([,x])=>x.type=='b').reduce((s,[,x])=>s+x.amount,0),sum=live.reduce((s,[,x])=>s+(x.type=='b'?0:x.amount),0);
+  return `<b>${day==today()?'Mai tételek':day+' tételei'}</b>${kp(inc,sum)}`+
+  (L.map(([id,x],i)=>`<div class="it ${x.deleted?'x':''}" style="--i:${i}" onclick="pick('${id}')"><div class="ic">${x.deleted?'🗑':IC[x.category]||'📦'}</div>
+   <div class="m"><b>${esc(x.name)}</b><small>${esc(x.category)}${x.company?' · '+esc(x.company):''}${x.invoiceNo?' · '+esc(x.invoiceNo):''}</small>
+   <small>${x.deleted?`Törölte: ${esc(nm(x.deletedBy||x.updatedBy))} · ${dt(x.deletedAt||x.updatedAt)}${x.deleteReason?' · „'+esc(x.deleteReason)+'"':''}`:x.updatedAt?`✏️ ${esc(nm(x.updatedBy))} · ${dt(x.updatedAt)}`:`➕ ${esc(nm(x.createdBy))} · ${dt(x.createdAt)}`}</small></div>
+   <div style="text-align:right"><div class="amt" ${x.type=='b'?'style="color:var(--g)"':''}>${x.type=='b'?'+':''}${ft(x.amount)}</div>${x.type=='b'?'<span class="tag">bevétel</span>':`<span class="tag ${x.hasInvoice?'':'n'}">${x.hasInvoice?'számlás':'számla nélkül'}</span>`}</div></div>`).join('')
+   ||'<div class="empty"><div>🥬</div>Ezen a napon még nincs tétel</div>')}
+function pick(id){if(data[id].deleted)return detail(id);editId=id;render();scrollTo({top:0,behavior:'smooth'})}
+function save(){
+  const B=F.type=='b',inv=F.inv&&!B,f={date:day,amount:parseFloat($('am').value),name:$('nm').value.trim()||(B?'Napi bevétel':''),hasInvoice:inv,invoiceNo:inv?$('in').value.trim():'',company:B?'':$('co').value.trim(),category:B?'Bevétel':F.cat,type:B?'b':null},E=m=>{$('err').textContent=m};
+  if(!(f.amount>0)||!f.name)return E(B?'Add meg az összeget':'Az összeg és a megnevezés kötelező');
+  const now=Date.now(),hp=id=>db.ref(`expenses/${id}/history`).push();
+  if(editId){const o=data[editId],ch=Object.keys(f).filter(k=>String(o[k]??'')!=String(f[k]??''))
+     .map(k=>`${LBL[k]}: ${k=='hasInvoice'?(o[k]?'igen':'nem'):o[k]||'–'} → ${k=='hasInvoice'?(f[k]?'igen':'nem'):f[k]||'–'}`);
+    if(ch.length){db.ref('expenses/'+editId).update({...f,updatedBy:me(),updatedAt:now});hp(editId).set({by:me(),at:now,desc:'Módosítva – '+ch.join('; ')})}
+    editId=null;toast('Módosítva ✓')}
+  else{const r=db.ref('expenses').push();
+    r.set({...f,createdBy:me(),createdAt:now}).then(()=>hp(r.key).set({by:me(),at:now,desc:`Rögzítve – ${f.name}, ${ft(f.amount)}`}));toast('Rögzítve ✓')}
+  render()}
+function askDel(){const e=data[editId];
+  modal(`<h3 class="t">🗑 Kiadás törlése</h3><b>${esc(e.name)}</b> · ${ft(e.amount)}
+  <label style="display:block;margin-top:14px">Indoklás (nem kötelező)</label><textarea id="rs" rows="3" placeholder="Pl. duplán rögzítettem"></textarea>
+  <div class="row2"><button class="sec" onclick="closeM()">Mégse</button><button class="del" onclick="doDel()">Törlés</button></div>
+  <small style="margin-top:12px">A tétel nem tűnik el végleg: áthúzva látható marad, a törlés ténye és az indoklás a naplóban is megmarad.</small>`)}
+function doDel(){const rs=$('rs').value.trim(),now=Date.now();
+  db.ref('expenses/'+editId).update({deleted:true,deletedBy:me(),deletedAt:now,deleteReason:rs||null,updatedBy:me(),updatedAt:now});
+  db.ref(`expenses/${editId}/history`).push().set({by:me(),at:now,desc:'Törölve'+(rs?' – indoklás: '+rs:'')});
+  closeM();editId=null;toast('Törölve');render()}
+function detail(id){const x=data[id];
+  modal(`<h3 class="t">🗑 Törölt kiadás</h3><b>${esc(x.name)}</b> · ${ft(x.amount)}<small>${esc(x.category)} · ${x.date}${x.company?' · '+esc(x.company):''}${x.invoiceNo?' · '+esc(x.invoiceNo):''}</small>
+  <div class="hist"><b>${esc(nm(x.deletedBy||x.updatedBy))}</b> · ${dt(x.deletedAt||x.updatedAt)}<br>${x.deleteReason?'Indoklás: '+esc(x.deleteReason):'Indoklás nélkül'}</div>
+  <h3 class="t" style="margin-top:16px">Előzmények</h3>${hist(x)}<button class="sec big" style="margin-top:14px" onclick="closeM()">Bezárás</button>`)}
+
+// ---------- Kimutatás ----------
+function per(k){const n=new Date(),y=n.getFullYear(),m=n.getMonth();
+  if(k=='m'){sf=iso(new Date(y,m,1));st=today()}
+  if(k=='p'){sf=iso(new Date(y,m-1,1));st=iso(new Date(y,m,0))}
+  if(k=='y'){sf=iso(new Date(y,0,1));st=today()}
+  if(k=='a'){sf='2000-01-01';st=today()}
+  show()}
+function vStat(){
+  const L=Object.values(data).filter(x=>!x.deleted&&x.type!='b'&&x.date>=sf&&x.date<=st);
+  const grp=fn=>L.reduce((o,x)=>{const k=fn(x)||'–';o[k]=(o[k]||0)+x.amount;return o},{});
+  const tot=L.reduce((s,x)=>s+x.amount,0),I=Object.values(data).filter(x=>!x.deleted&&x.type=='b'&&x.date>=sf&&x.date<=st),inc=I.reduce((s,x)=>s+x.amount,0),mm={};
+  const M=x=>mm[x.date.slice(0,7)]=mm[x.date.slice(0,7)]||[0,0];I.forEach(x=>M(x)[0]+=x.amount);L.forEach(x=>M(x)[1]+=x.amount);
+  const bars=(o,chron)=>{const e=Object.entries(o).sort(chron?(a,b)=>a[0]<b[0]?-1:1:(a,b)=>b[1]-a[1]),m=Math.max(1,...e.map(x=>x[1]));
+    return e.map(([k,v],i)=>`<div class="bar"><span>${esc(k)}</span><em><i style="width:${v/m*100}%;animation-delay:${i*70}ms"></i></em><span>${ft(v)}</span></div>`).join('')||'<small>Nincs adat</small>'};
+  const ce=Object.entries(grp(x=>x.category)).sort((a,b)=>b[1]-a[1]);let a=0;
+  const cg=ce.map(([k,v],i)=>{const p=v/tot*100,s=`${COL[i%COL.length]} ${a}% ${a+p}%`;a+=p;return s}).join(',');
+  return `<div class="card"><div class="chips"><b onclick="per('m')">Ez a hónap</b><b onclick="per('p')">Múlt hónap</b><b onclick="per('y')">Ez az év</b><b onclick="per('a')">Mind</b></div>
+  <div class="rw"><div><label>Ettől</label><input type="date" value="${sf}" onchange="sf=this.value;show()"></div><div><label>Eddig</label><input type="date" value="${st}" onchange="st=this.value;show()"></div></div>
+  ${kp(inc,tot)}<small>${L.length} kiadás · átlag ${ft(L.length?tot/L.length:0)} · profit = bevétel − kiadás, a % a bevétel arányában</small><div class="row2"><button class="sec" onclick="pdf()">📄 PDF</button><button class="sec" onclick="xls()">📗 Excel</button></div></div>
+  <div class="card"><h3 class="t">Kategóriák</h3>${tot>0?`<div class="dl"><div class="donut" style="background:conic-gradient(${cg})"></div><div>${ce.map(([k,v],i)=>`<small class="lgd" style="margin:5px 0"><i style="background:${COL[i%COL.length]}"></i>${IC[k]||''} ${esc(k)} · ${Math.round(v/tot*100)}%</small>`).join('')}</div></div>`:''}${bars(Object.fromEntries(ce))}</div>
+  <div class="card"><h3 class="t">Havi profit</h3>${Object.keys(mm).sort().map(k=>{const n=mm[k][0]-mm[k][1];return `<div class="bar"><span>${k}</span><span style="flex:1;width:auto;text-align:right;color:var(--m);font-weight:400;font-size:12px">${ft(mm[k][0])} − ${ft(mm[k][1])}</span><span style="width:150px;color:${n<0?'var(--r)':'var(--g)'}">${ft(n)} · ${pct(mm[k][0],mm[k][1])}</span></div>`}).join('')||'<small>Nincs adat</small>'}</div>
+  <div class="card"><h3 class="t">Havi kiadás</h3>${bars(grp(x=>x.date.slice(0,7)),1)}</div>
+  <div class="card"><h3 class="t">Számlás / számla nélküli</h3>${bars(grp(x=>x.hasInvoice?'Számlás':'Számla nélkül'))}</div>
+  <div class="card"><h3 class="t">Rögzítő szerint</h3>${bars(grp(x=>nm(x.createdBy)))}</div>
+  <div class="card"><h3 class="t">Cégek szerint</h3>${bars(grp(x=>x.company))}</div>`}
+
+// ---------- Export ----------
+const rows=()=>Object.values(data).filter(x=>x.date>=sf&&x.date<=st).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.createdAt-b.createdAt);
+function pdf(){
+  const R0=rows().filter(x=>!x.deleted),A=R0.filter(x=>x.type!='b'),inc=R0.filter(x=>x.type=='b').reduce((s,x)=>s+x.amount,0),tot=A.reduce((s,x)=>s+x.amount,0),c={};A.forEach(x=>c[x.category]=(c[x.category]||0)+x.amount);
+  let p=$('pr');if(!p){p=document.createElement('div');p.id='pr';document.body.appendChild(p)}
+  p.innerHTML=`<div class="ph"><img src="${LOGO}" alt=""><div><h1>${TITLE}</h1>Időszak: ${sf} – ${st}<br>Készítette: ${esc(nm(me()))}, ${dt(Date.now())}</div></div>
+  <table><thead><tr><th>Dátum</th><th>Megnevezés</th><th>Kategória</th><th>Cég</th><th>Számlaszám</th><th class="r">Összeg</th></tr></thead><tbody>
+  ${A.map(x=>`<tr><td>${x.date}</td><td>${esc(x.name)}</td><td>${esc(x.category)}</td><td>${esc(x.company)}</td><td>${x.hasInvoice?esc(x.invoiceNo)||'számlás':'számla nélkül'}</td><td class="r">${ft(x.amount)}</td></tr>`).join('')}</tbody>
+  <tfoot><tr><td colspan="5">Összesen (${A.length} tétel)</td><td class="r">${ft(tot)}</td></tr></tfoot></table>
+  <h2>Kategóriák szerint</h2><table><tbody>${Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="r">${ft(v)}</td></tr>`).join('')}</tbody></table>
+  <h2>Összesítés</h2><table><tbody><tr><td>Bevétel</td><td class="r">${ft(inc)}</td></tr><tr><td>Kiadás</td><td class="r">${ft(tot)}</td></tr><tr><td><b>Profit</b></td><td class="r"><b>${ft(inc-tot)}</b></td></tr><tr><td>Profit a bevétel %-ában</td><td class="r">${pct(inc,tot)}</td></tr></tbody></table>
+  <p style="color:#666;margin-top:12px">A törölt tételek nem szerepelnek az összesítésben.</p>`;
+  const t=document.title;document.title=`Koltsegkonyv_${sf}_${st}`;setTimeout(()=>{window.print();setTimeout(()=>document.title=t,1500)},150)}
+function xls(){
+  const go=()=>{const R=rows(),A=R.filter(x=>!x.deleted&&x.type!='b'),B=R.filter(x=>!x.deleted&&x.type=='b'),D=R.filter(x=>x.deleted),wb=XLSX.utils.book_new(),c={};
+    A.forEach(x=>c[x.category]=(c[x.category]||0)+x.amount);
+    const sh=A.map(x=>({'Dátum':x.date,'Megnevezés':x.name,'Kategória':x.category,'Cégnév':x.company||'','Számlás':x.hasInvoice?'igen':'nem','Számlaszám':x.invoiceNo||'','Összeg (Ft)':x.amount,'Rögzítette':nm(x.createdBy),'Rögzítve':dt(x.createdAt),'Utoljára módosította':x.updatedBy?nm(x.updatedBy):'','Módosítva':x.updatedAt?dt(x.updatedAt):''}));
+    sh.push({'Megnevezés':'Összesen','Összeg (Ft)':A.reduce((s,x)=>s+x.amount,0)});
+    const w1=XLSX.utils.json_to_sheet(sh);w1['!cols']=[12,28,22,22,9,16,14,14,20,18,20].map(wch=>({wch}));
+    XLSX.utils.book_append_sheet(wb,w1,'Kiadások');
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({'Kategória':k,'Összeg (Ft)':v}))),'Kategóriák');
+    if(B.length)XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(B.map(x=>({'Dátum':x.date,'Megjegyzés':x.name,'Összeg (Ft)':x.amount,'Rögzítette':nm(x.createdBy),'Rögzítve':dt(x.createdAt)}))),'Bevételek');
+    const bi=B.reduce((s,x)=>s+x.amount,0),ke=A.reduce((s,x)=>s+x.amount,0);
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet([{'Tétel':'Bevétel','Összeg (Ft)':bi},{'Tétel':'Kiadás','Összeg (Ft)':ke},{'Tétel':'Profit','Összeg (Ft)':bi-ke},{'Tétel':'Profit (a bevétel %-ában)','Összeg (Ft)':bi>0?Math.round((bi-ke)/bi*1000)/10:''}]),'Összesítés');
+    if(D.length)XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(D.map(x=>({'Dátum':x.date,'Megnevezés':x.name,'Összeg (Ft)':x.amount,'Törölte':nm(x.deletedBy||x.updatedBy||''),'Törölve':dt(x.deletedAt||x.updatedAt),'Indoklás':x.deleteReason||''}))),'Törölt tételek');
+    XLSX.writeFile(wb,`Koltsegkonyv_${sf}_${st}.xlsx`);toast('Excel letöltve ✓')};
+  if(window.XLSX)return go();
+  const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';e.onload=go;e.onerror=()=>toast('Az Excel-modul nem töltődött be');document.head.appendChild(e)}
+
+// ---------- Napló ----------
+function vLog(){
+  const A=[];Object.values(data).forEach(e=>Object.values(e.history||{}).forEach(h=>A.push({...h,n:e.name})));
+  A.sort((a,b)=>b.at-a.at);
+  const ico=d=>d.startsWith('Törölve')?'🗑':d.startsWith('Módosítva')?'✏️':'➕';
+  return `<div class="card"><h3 class="t">Módosítási napló</h3>${A.slice(0,200).map((h,i)=>`<div class="hist" style="animation-delay:${Math.min(i,15)*30}ms">${ico(h.desc)} <b>${esc(nm(h.by))}</b> · ${dt(h.at)}<br><b>${esc(h.n)}</b>: ${esc(h.desc)}</div>`).join('')||'<div class="empty"><div>🕘</div>Még nincs bejegyzés</div>'}</div>`}
+</script></body></html>
