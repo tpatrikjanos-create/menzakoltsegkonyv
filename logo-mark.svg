@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="25 260 900 320" role="img" aria-label="A Menza"><defs>
+<clipPath id="cO"><circle cx="185" cy="420" r="150"/></clipPath>
+<clipPath id="cT"><circle cx="475" cy="420" r="150"/></clipPath>
+<clipPath id="cR"><circle cx="765" cy="420" r="150"/></clipPath></defs><circle cx="185" cy="420" r="150" fill="#E9A21B"/>
+<circle cx="475" cy="420" r="150" fill="#17B69A"/>
+<circle cx="765" cy="420" r="150" fill="#E01B0F"/>
+<g fill="var(--logo-cut,#EDE6D3)">
+ <g clip-path="url(#cO)">
+  <path d="M146 302h13v118h-13zM171 302h13v118h-13zM196 302h13v118h-13zM221 302h13v118h-13z"/>
+  <path d="M146 412h88v8c0 34-18 56-36 66v100h-16V486c-18-10-36-32-36-66z"/>
+ </g>
+ <g clip-path="url(#cT)">
+  <ellipse cx="475" cy="408" rx="70" ry="104"/>
+  <path d="M466 500h18v90h-18z"/>
+ </g>
+ <g clip-path="url(#cR)">
+  <path d="M770 298c20 2 26 40 26 110v118l-14 16v48h-18v-48c-14-30-20-80-18-150 2-60 8-96 24-94z"/>
+ </g>
+</g></svg>

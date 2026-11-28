@@ -12,6 +12,7 @@ Kiadás- és bevételkövető app A Menzának. Egyetlen `index.html` fájl, Fire
 - Kimutatás: kategóriák, havi profit, rögzítő és cég szerinti bontás
 - PDF és Excel export
 - Első belépéskor kötelező jelszócsere
+- Kereső (Ctrl F), témák, telepíthető app (PWA)
 
 ## Feltöltés
-Az `index.html` és a `logo.png` kerül a szerver `/menza/` mappájába. A verziószám az `index.html` tetején, a `VER` változóban van, és a jobb alsó sarokban látszik.
+A szerver `/menza/` mappájába ezek kerülnek: `index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`. A logó az `index.html`-be van építve, a `logo.svg` és `logo-mark.svg` csak forrásként van itt. A verziószám az `index.html` tetején, a `VER` változóban van, és a jobb alsó sarokban látszik.
